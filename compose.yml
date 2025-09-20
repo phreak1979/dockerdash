@@ -1,0 +1,19 @@
+services:
+  api:
+    build: ./server
+    environment:
+      - ALLOW_ORIGIN=*
+      - DOCKER_SOCKET=/var/run/docker.sock
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "8080:8080"
+
+  web:
+    build: ./frontend
+    environment:
+      - VITE_API_BASE=http://localhost:8080
+    ports:
+      - "5173:5173"   # dev preview; or serve built assets behind nginx
+    depends_on:
+      - api
